@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: v1.0/2026-12-07-19-22-create_table_contacts.sql
+      relativeToChangelogFile: true

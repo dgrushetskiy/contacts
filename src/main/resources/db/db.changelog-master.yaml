@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: changelog/changelog-v1.0-cumulative.yml
+      relativeToChangelogFile: true

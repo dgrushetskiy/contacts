@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_DRIVER}://${DB_HOST}:${DB_PORT}/${DB_NAME}?${DB_PARAM:}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      connectionTimeout: 30000
+      idleTimeout: 600000        # Увеличили до 10 минут
+      maxLifetime: 1800000
+      maximumPoolSize: 50        # Убедитесь, что БД выдержит (max_connections)
+      minimumIdle: 10
+      poolName: SpringBootJPAHikariCP
+      schema: ${DB_SCHEMA:main}
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  jpa:
+    generate-ddl: false
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: ${DB_SCHEMA:main} # <--- Добавили дефолт
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 100               # Должно совпадать с allocationSize Уменьшили со 1000 до 100
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false      # <--- Отключили для прода
+    show-sql: false                     # <--- Отключили для прода
+  liquibase:
+    defaultSchema: ${DB_SCHEMA:main}
+    change-log: ${CHANGE_LOG_PATH:classpath:db/db.changelog-master.xml}
+    liquibase-schema: ${DB_LIQUIBASE_SCHEMA:main}
+    # url, user, password удалены - используются из datasource

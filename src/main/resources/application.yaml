@@ -1,3 +1,8 @@
+project:
+  version: ${PROJECT_VERSION:@project.version@}
+validation:
+  enabled: true
+
 server:
   port: ${SERVER_PORT:8080}
   compression:
@@ -5,21 +10,51 @@ server:
     mime-types: application/json,application/xml,text/html,text/plain,text/css,text/javascript,application/javascript
     min-response-size: 1024
 
-
 spring:
   application:
     name: contacts
   config:
-      import:
-        - "file:./.env[.properties]"
+    import:
+      - "optional:file:./.env[.properties]" # <-- добавлено optional
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:h2}
+  jackson:
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
+    time-zone: UTC
+    json:
+      write:
+        write-numbers-as-strings: true
+  jmx:
+    enabled: false
+  liquibase:
+    contexts: ${spring.profiles.active}
+    enabled: ${LIQUIBASE_ENABLED:false}
+  main:
+    banner-mode: 'off'
 
-
-
+logging:
+  level:
+    root: INFO
+    web: DEBUG
+    ru: info
+    org:
+      hibernate:
+        SQL: info
+        orm:
+          jdbc:
+            bind: ${LOG_SQL:INFO}
+            extract: ${LOG_SQL:INFO}
+    com:
+      zaxxer:
+        hikari:
+          HikariConfig: ${LOG_HIKARI:INFO}
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
 
 
 management:
-    endpoints:
-        web:
-            exposure:
-                include: health,info
-
+  endpoints:
+    web:
+      exposure:
+        include: health,info
