@@ -33,13 +33,13 @@ public class Contact extends BaseEntity {
     @Column(name = "last_name", nullable = false, length = 200)
     private String lastName;
 
-    @Column(name = "email", length = 255)
+    @Column(name = "email")
     private String email;
 
-    @Column(name = "company", length = 255)
+    @Column(name = "company")
     private String company;
 
-    @Column(name = "position", length = 255)
+    @Column(name = "position")
     private String position;
 
     @Column(name = "birthday")
