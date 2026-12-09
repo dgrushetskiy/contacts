@@ -26,4 +26,4 @@ spring:
   liquibase:
     change-log:  ${CHANGE_LOG_PATH:classpath:db/db.changelog-master.xml}
     default-schema: ${DB_SCHEMA:main}
-    liquibase-schema: ${DB_LIQUIBASE_SCHEMA:main}.
+    liquibase-schema: ${DB_LIQUIBASE_SCHEMA:main}
