@@ -1,0 +1,26 @@
+# openspec/config.yaml
+# Связка контекста с OpenSpec. context: инжектится во ВСЕ артефакты (держать коротким),
+# rules: только в свой артефакт. Подробнее — в статье, шаг 3.
+schema: spec-driven
+
+context: |
+  Продукт: [название]. [1-2 предложения, что это].
+  Стек: [...].
+
+  Если описание в _raw расходится с актуальным кодом — верь коду, спорное выноси человеку.
+
+  Перед созданием ЛЮБОГО артефакта обязательно прочитай файлы из openspec/context/:
+  - 00-start-here.md, 01-product-context.md, 02-domain-glossary.md,
+    04-engineering-standards.md, 05-security-and-compliance.md, 07-anti-patterns.md
+  Не хватает контекста — НЕ угадывай, сформулируй, какого.
+
+rules:
+  proposal:
+    - Всегда заполняй Scope и Non-goals.
+    - Противоречие требований — подними вопрос человеку.
+  specs:
+    - Если описание в _raw расходится с кодом — верь коду. Используй Given/When/Then.
+  design:
+    - Опирайся на инварианты из 03-architecture.md и релевантные ADR.
+  tasks:
+    - Не делай refactor вне задачи; deprecated из 07-anti-patterns.md запрещены.
