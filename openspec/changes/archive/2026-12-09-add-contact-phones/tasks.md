@@ -46,7 +46,7 @@
 
 ## 4. Проверка профиля H2
 
-- [ ] 4.1 Прогнать `./mvnw verify` с принудительным профилем `h2`
+- [x] 4.1 Прогнать `./mvnw verify` с принудительным профилем `h2`
   (`SPRING_PROFILES_ACTIVE=h2`). Проверка: контекст поднимается, миграции не падают —
   changeset с `--dbms postgresql` пропускается, чек-лист из `04-engineering-standards.md`
   зафиксирован как известное ограничение профиля.
@@ -60,11 +60,15 @@
 `phone_primary` и `phone_secondary` вернулись, `phones` осталась; повторный `update`
 применил `1.0.3` заново и снова удалил колонки. БД `rollback_check` удалена.
 
-## Оставшийся блокер
+## Профиль h2 (4.1)
 
-- **4.1** — профиль `h2` ломается на changeset `1.0.1` независимо от этого изменения:
-  `BIGINT PRIMARY KEY DEFAULT nextval(...)` даёт синтаксическую ошибку H2 2.5.252,
-  в том числе в режиме `MODE=PostgreSQL`. Дополнительно `DB_LIQUIBASE_SCHEMA=liquibase_schema`
-  из `.env` перекрывает профиль, и схема `liquibase_schema` в H2 не создаётся.
-  Правка `1.0.1` запрещена (применённый changeset), поэтому проверка вынесена
-  в отдельное изменение `fix-h2-profile`.
+Задача закрыта после изменения `fix-h2-profile` (заархивировано как
+`openspec/changes/archive/2026-12-09-fix-h2-profile`): профиль `h2` переведён на собственный
+changelog `db/h2/db.changelog-master-h2.yaml`, поэтому PostgreSQL-миграции, включая
+`--dbms postgresql`, на этом профиле не выполняются вовсе, а целевая схема создаётся
+changeset `h2-1.0.0`. Проверка:
+
+- `SPRING_PROFILES_ACTIVE=h2 ./mvnw verify` — `BUILD SUCCESS`, контекст поднимается;
+- `DATABASECHANGELOG` создаётся в схеме `main`;
+- известное ограничение профиля: частичный индекс `idx_phones_primary_unq` в H2
+  не создаётся, инвариант основного номера проверяется только на PostgreSQL.
