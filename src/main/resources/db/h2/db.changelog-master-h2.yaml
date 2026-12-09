@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: v1.0/h2-1.0.0-init_schema.sql
+      relativeToChangelogFile: true
