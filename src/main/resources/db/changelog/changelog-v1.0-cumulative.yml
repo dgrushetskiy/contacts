@@ -2,3 +2,9 @@ databaseChangeLog:
   - include:
       file: v1.0/2026-12-07-19-22-create_table_contacts.sql
       relativeToChangelogFile: true
+  - include:
+      file: v1.0/2026-12-09-20-53-create_table_phones.sql
+      relativeToChangelogFile: true
+  - include:
+      file: v1.0/2026-12-09-20-54-drop_phone_columns_from_contacts.sql
+      relativeToChangelogFile: true
