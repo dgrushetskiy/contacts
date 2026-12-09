@@ -71,6 +71,18 @@ class ContactPersistenceTest {
     }
 
     @Test
+    void assignsAuditAndPublicIdToPhone() {
+        Contact contact = contact("Ivan", "Petrov");
+        contactRepository.saveAndFlush(contact);
+
+        Phone phone = phoneRepository.saveAndFlush(phone(contact, "+79161234567", true));
+
+        assertThat(phone.getPublicId()).isNotNull();
+        assertThat(phone.getCreatedAt()).isNotNull();
+        assertThat(phone.getUpdatedAt()).isNotNull();
+    }
+
+    @Test
     void rejectsPhoneForUnknownContact() {
         Phone phone = new Phone();
         phone.setPhone("+79161234567");
