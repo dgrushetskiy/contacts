@@ -2,24 +2,35 @@
 
 ## 1. Совместимость JaCoCo с Java 25
 
-- [ ] 1.1 Добавить в `pom.xml` `jacoco-maven-plugin` с `prepare-agent` и `report`; версию
+- [x] 1.1 Добавить в `pom.xml` `jacoco-maven-plugin` с `prepare-agent` и `report`; версию
   подобрать под Java 25.
   Проверка: `./mvnw verify` проходит, `target/site/jacoco/index.html` создан, в логе нет
   `Unsupported class file major version`.
 
 ## 2. Гейт покрытия
 
-- [ ] 2.1 Добавить execution `check` на фазе `verify`, свойство `coverage.minimum` = `0.80`,
+- [x] 2.1 Добавить execution `check` на фазе `verify`, свойство `coverage.minimum` = `0.80`,
   счётчик LINE.
   Проверка: `./mvnw verify` проходит при текущем покрытии, порог берётся из property.
-- [ ] 2.2 Настроить исключения: `ContactsApplication` и конфигурационные классы; комментарий
+- [x] 2.2 Настроить исключения: `ContactsApplication` и конфигурационные классы; комментарий
   о том, что сгенерированный код исключается вместе с его появлением.
   Проверка: исключённых классов нет в знаменателе отчёта.
-- [ ] 2.3 Проверить, что гейт падает: `./mvnw verify -Dcoverage.minimum=1.01`.
+- [x] 2.3 Проверить, что гейт падает: `./mvnw verify -Dcoverage.minimum=1.01`.
   Проверка: сборка завершается ошибкой, сообщение содержит порог покрытия.
 
 ## 3. Документация
 
-- [ ] 3.1 Заполнить `openspec/context/06-testing-and-quality.md`: порог LINE 80%, исключения,
+- [x] 3.1 Заполнить `openspec/context/06-testing-and-quality.md`: порог LINE 80%, исключения,
   команды запуска (`./mvnw verify`, путь к отчёту), критерий «прошло».
   Проверка: в файле нет плейсхолдеров вида `[...]`, команды совпадают с фактическими.
+
+## Примечание к проверкам
+
+- JaCoCo 0.8.15 читает байткод Java 25: `prepare-agent`, `report` и `check` отрабатывают.
+- Сравнение покрытия проверено отдельно, временно убрав исключение `ContactsApplication`:
+  сборка упала с `lines covered ratio is 0.33, but expected minimum is 0.80`. С исключением
+  снова `All coverage checks have been met`.
+- `-Dcoverage.minimum=1.01` роняет сборку, но по проверке диапазона порога
+  (`must be between 0.0 and 1.0`), а не по покрытию: при пустом знаменателе любое значение
+  из `[0, 1]` проходит. Падение именно по покрытию станет воспроизводимым, когда появится
+  непокрытый продакшн-код.
